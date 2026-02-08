@@ -210,7 +210,7 @@ export default async function HistoryPage({
         <p className="small">View resolved score trends over time by property and channel.</p>
 
         {hotels.length === 0 ? (
-          <p className="small">No hotels found. Import properties first.</p>
+          <p className="small">No properties found. Import properties first.</p>
         ) : (
           <form method="GET" className="inline" style={{ gap: "0.5rem", flexWrap: "wrap", alignItems: "flex-end" }}>
             <div style={{ minWidth: "320px" }}>
@@ -263,4 +263,3 @@ export default async function HistoryPage({
     </section>
   );
 }
-

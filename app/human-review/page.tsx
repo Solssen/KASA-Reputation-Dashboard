@@ -30,7 +30,7 @@ export default async function HumanReviewPage() {
         <table>
           <thead>
             <tr>
-              <th>Hotel</th>
+              <th>Property</th>
               <th>Platform</th>
               <th>Status</th>
               <th>Candidates</th>

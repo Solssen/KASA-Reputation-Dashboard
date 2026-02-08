@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       : [];
 
     if (hotelIds.length === 0) {
-      return Response.json({ error: "Select at least one hotel to export." }, { status: 400 });
+      return Response.json({ error: "Select at least one property to export." }, { status: 400 });
     }
 
     const hotels = await prisma.hotel.findMany({
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     });
 
     if (hotels.length === 0) {
-      return Response.json({ error: "No matching hotels found for export." }, { status: 404 });
+      return Response.json({ error: "No matching properties found for export." }, { status: 404 });
     }
 
     const orderMap = new Map(hotelIds.map((id, index) => [id, index]));
@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       return {
         Name: hotel.name,
         City: hotel.city,
-        "Hotel Score (Weighted 0-10)": numOrBlank(score.score010, 3),
+        "Property Score (Weighted 0-10)": numOrBlank(score.score010, 3),
         "Booking Score (0-10)": numOrBlank(booking.score010),
         "Booking Review Count": booking.reviewCount ?? "",
         "TripAdvisor Score (0-10)": numOrBlank(tripadvisor.score010),
@@ -119,7 +119,7 @@ export async function POST(request: Request) {
     });
 
     const timestamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..+/, "");
-    const filenameBase = `hotels-selected-summary-${timestamp}`;
+    const filenameBase = `properties-selected-summary-${timestamp}`;
 
     if (format === "csv") {
       const csv = toCsv(rows);
@@ -133,7 +133,7 @@ export async function POST(request: Request) {
 
     const workbook = XLSX.utils.book_new();
     const worksheet = XLSX.utils.json_to_sheet(rows);
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Hotels");
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Properties");
     const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
     return new Response(buffer, {

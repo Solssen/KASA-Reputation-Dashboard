@@ -4,13 +4,6 @@ import { useEffect, useState } from "react";
 
 type ThemeMode = "light" | "dark";
 
-function getSystemTheme(): ThemeMode {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 function applyTheme(mode: ThemeMode) {
   document.documentElement.setAttribute("data-theme", mode);
   window.localStorage.setItem("theme-mode", mode);
@@ -22,7 +15,7 @@ export default function ThemeToggle() {
       return "light";
     }
     const stored = window.localStorage.getItem("theme-mode");
-    return stored === "dark" || stored === "light" ? stored : getSystemTheme();
+    return stored === "dark" || stored === "light" ? stored : "light";
   });
 
   useEffect(() => {
@@ -43,7 +36,7 @@ export default function ThemeToggle() {
       title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       className="theme-icon-btn"
     >
-      <span aria-hidden="true">☾</span>
+      <span aria-hidden="true">{mode === "dark" ? "☀" : "🌙"}</span>
     </button>
   );
 }

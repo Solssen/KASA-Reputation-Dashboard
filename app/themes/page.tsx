@@ -67,7 +67,7 @@ export default async function ThemesPage() {
           <summary className="small">Reference IDs</summary>
           <div className="grid" style={{ marginTop: "0.5rem" }}>
             <div>
-              <strong>Hotels</strong>
+              <strong>Properties</strong>
               <div className="table-wrap" style={{ maxHeight: "180px" }}>
                 <table>
                   <tbody>
@@ -133,7 +133,7 @@ export default async function ThemesPage() {
                     <LocalDateTime iso={summary.createdAt.toISOString()} />
                   </td>
                   <td>
-                    {summary.hotel ? `Hotel: ${summary.hotel.name}` : ""}
+                    {summary.hotel ? `Property: ${summary.hotel.name}` : ""}
                     {summary.group ? `Group: ${summary.group.name}` : ""}
                   </td>
                   <td>{summary.platform ?? "ALL"}</td>

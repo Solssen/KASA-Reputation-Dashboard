@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     }
 
     if (hotelIds.length === 0) {
-      return Response.json({ error: "At least one hotel must be selected" }, { status: 400 });
+      return Response.json({ error: "At least one property must be selected" }, { status: 400 });
     }
 
     const group = await prisma.group.findFirst({
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
 
     const validHotelIds = hotels.map((hotel) => hotel.id);
     if (validHotelIds.length === 0) {
-      return Response.json({ error: "No valid hotels were provided" }, { status: 400 });
+      return Response.json({ error: "No valid properties were provided" }, { status: 400 });
     }
 
     const result = await prisma.groupHotel.createMany({

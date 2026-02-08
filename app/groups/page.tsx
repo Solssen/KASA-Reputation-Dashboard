@@ -64,7 +64,7 @@ export default async function GroupsPage() {
             <p className="small">
               Group score (0-10): <strong>{groupScore !== null ? formatRating(groupScore) : "-"}</strong>
             </p>
-            <p className="small">Hotels in group: {group.hotels.length}</p>
+            <p className="small">Properties in group: {group.hotels.length}</p>
 
             <AssignHotelForm groupId={group.id} hotels={hotels} />
 
@@ -72,7 +72,7 @@ export default async function GroupsPage() {
               <table>
                 <thead>
                   <tr>
-                    <th>Hotel</th>
+                    <th>Property</th>
                     <th>City</th>
                     <th>Listings</th>
                   </tr>

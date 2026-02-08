@@ -71,7 +71,7 @@ export default function BulkHotelActions({
   async function resolveSelected() {
     const hotelIds = selectedHotelIds();
     if (hotelIds.length === 0) {
-      alert("Select at least one hotel first.");
+      alert("Select at least one property first.");
       return;
     }
 
@@ -94,7 +94,7 @@ export default function BulkHotelActions({
         return;
       }
 
-      alert(`Queued ${payload.queuedJobs ?? 0} resolve jobs for ${payload.queuedHotels ?? 0} hotels.`);
+      alert(`Queued ${payload.queuedJobs ?? 0} resolve jobs for ${payload.queuedHotels ?? 0} properties.`);
       router.refresh();
     } finally {
       setLoading(null);
@@ -116,11 +116,11 @@ export default function BulkHotelActions({
 
       const payload = (await response.json().catch(() => ({}))) as { error?: string; queuedHotels?: number; queuedJobs?: number };
       if (!response.ok) {
-        alert(payload.error ?? "Unable to queue resolve jobs for all hotels");
+        alert(payload.error ?? "Unable to queue resolve jobs for all properties");
         return;
       }
 
-      alert(`Queued ${payload.queuedJobs ?? 0} resolve jobs for ${payload.queuedHotels ?? 0} hotels.`);
+      alert(`Queued ${payload.queuedJobs ?? 0} resolve jobs for ${payload.queuedHotels ?? 0} properties.`);
       router.refresh();
     } finally {
       setLoading(null);
@@ -130,7 +130,7 @@ export default function BulkHotelActions({
   async function assignToGroup() {
     const hotelIds = selectedHotelIds();
     if (hotelIds.length === 0) {
-      alert("Select at least one hotel first.");
+      alert("Select at least one property first.");
       return;
     }
 
@@ -154,7 +154,7 @@ export default function BulkHotelActions({
 
       const payload = (await response.json().catch(() => ({}))) as { error?: string; inserted?: number };
       if (!response.ok) {
-        alert(payload.error ?? "Unable to assign selected hotels to group");
+        alert(payload.error ?? "Unable to assign selected properties to group");
         return;
       }
 
@@ -211,7 +211,7 @@ export default function BulkHotelActions({
   async function exportSelected(format: "csv" | "xlsx") {
     const hotelIds = selectedHotelIds();
     if (hotelIds.length === 0) {
-      alert("Select at least one hotel first.");
+      alert("Select at least one property first.");
       return;
     }
 
@@ -230,14 +230,14 @@ export default function BulkHotelActions({
 
       if (!response.ok) {
         const payload = (await response.json().catch(() => ({}))) as { error?: string };
-        alert(payload.error ?? "Unable to export selected hotels");
+        alert(payload.error ?? "Unable to export selected properties");
         return;
       }
 
       const blob = await response.blob();
       const disposition = response.headers.get("content-disposition") ?? "";
       const filenameMatch = disposition.match(/filename="?([^"]+)"?/i);
-      const filename = filenameMatch?.[1] ?? `hotels-selected-summary.${format}`;
+      const filename = filenameMatch?.[1] ?? `properties-selected-summary.${format}`;
 
       const blobUrl = URL.createObjectURL(blob);
       const anchor = document.createElement("a");

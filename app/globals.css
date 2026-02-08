@@ -68,7 +68,7 @@ a:hover {
 }
 
 .main-shell {
-  margin-left: max(0.75rem, calc((100vw - min(1200px, 94vw)) / 2 - 95px));
+  margin-left: auto;
   margin-right: auto;
 }
 

@@ -8,11 +8,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_APP_NAME || "Reputation Dashboard",
-  description: "Hotel reputation dashboard",
+  description: "Property reputation dashboard",
 };
 
 const NAV_ITEMS = [
-  { href: "/hotels", label: "Hotels" },
+  { href: "/properties", label: "Properties" },
   { href: "/history", label: "History" },
   { href: "/reviews", label: "Reviews" },
   { href: "/import", label: "Import" },

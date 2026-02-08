@@ -143,7 +143,7 @@ export default async function TimeMachinePage({
           <div>
             <label className="small">Scope</label>
             <select name="scope" defaultValue={scope}>
-              <option value="hotel">Hotel</option>
+              <option value="hotel">Property</option>
               <option value="group">Group</option>
             </select>
           </div>
@@ -160,9 +160,9 @@ export default async function TimeMachinePage({
           </div>
 
           <div>
-            <label className="small">Hotel</label>
+            <label className="small">Property</label>
             <select name="hotelId" defaultValue={params.hotelId ?? ""}>
-              <option value="">Select hotel</option>
+              <option value="">Select property</option>
               {hotels.map((hotel) => (
                 <option key={hotel.id} value={hotel.id}>
                   {hotel.name} ({hotel.city})

@@ -5,18 +5,18 @@ test("health endpoint responds", async ({ request }) => {
   expect([200, 503]).toContain(response.status());
 });
 
-test("hotels page renders main heading", async ({ page }) => {
-  await page.goto("/hotels");
-  const hotelsHeading = page.getByRole("heading", { name: "Hotels" });
+test("properties page renders main heading", async ({ page }) => {
+  await page.goto("/properties");
+  const propertiesHeading = page.getByRole("heading", { name: "Properties" });
   const signInHeading = page.getByRole("heading", { name: "Sign In" });
 
   const visibleHeading = await Promise.race([
-    hotelsHeading
+    propertiesHeading
       .waitFor({
         state: "visible",
         timeout: 10_000,
       })
-      .then(() => "hotels")
+      .then(() => "properties")
       .catch(() => null),
     signInHeading
       .waitFor({
@@ -27,5 +27,5 @@ test("hotels page renders main heading", async ({ page }) => {
       .catch(() => null),
   ]);
 
-  expect(["hotels", "signin"]).toContain(visibleHeading);
+  expect(["properties", "signin"]).toContain(visibleHeading);
 });

@@ -43,7 +43,7 @@ export default function ImportPage() {
 
   return (
     <section className="card">
-      <h1>Import Hotels</h1>
+      <h1>Import Properties</h1>
       <p className="small">
         Upload CSV/XLSX with headers <code>Name</code> and <code>City</code>. Optional headers: <code>State</code>, <code>Website</code>.
       </p>

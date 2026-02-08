@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     }
 
     if (hotelIds.length === 0) {
-      return Response.json({ error: "No hotels selected for resolve." }, { status: 400 });
+      return Response.json({ error: "No properties selected for resolve." }, { status: 400 });
     }
 
     const existing = await prisma.hotel.findMany({
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     hotelIds = hotelIds.filter((id) => existingSet.has(id));
 
     if (hotelIds.length === 0) {
-      return Response.json({ error: "Selected hotels were not found." }, { status: 404 });
+      return Response.json({ error: "Selected properties were not found." }, { status: 404 });
     }
 
     let queuedJobs = 0;
@@ -73,4 +73,3 @@ export async function POST(request: Request) {
     );
   }
 }
-
