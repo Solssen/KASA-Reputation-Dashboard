@@ -30,7 +30,7 @@ export default function AssignHotelForm({
 
       const payload = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) {
-        alert(payload.error ?? "Unable to assign property");
+        alert(payload.error ?? "Unable to assign hotel");
         return;
       }
 
@@ -50,7 +50,7 @@ export default function AssignHotelForm({
         ))}
       </select>
       <button type="submit" disabled={loading || hotels.length === 0}>
-        {loading ? "Assigning..." : "Assign Property"}
+        {loading ? "Assigning..." : "Assign Hotel"}
       </button>
     </form>
   );

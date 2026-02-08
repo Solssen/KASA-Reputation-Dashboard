@@ -83,9 +83,9 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
 
         <form method="GET" className="grid grid-2">
           <div>
-            <label className="small">Property</label>
+            <label className="small">Hotel</label>
             <select name="hotelId" defaultValue={params.hotelId ?? ""}>
-              <option value="">All properties</option>
+              <option value="">All hotels</option>
               {hotels.map((hotel) => (
                 <option key={hotel.id} value={hotel.id}>
                   {hotel.name} ({hotel.city})
@@ -117,7 +117,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
             <thead>
               <tr>
                 <th>Date</th>
-                <th>Property</th>
+                <th>Hotel</th>
                 <th>Platform</th>
                 <th>Rating</th>
                 <th>Review Title</th>

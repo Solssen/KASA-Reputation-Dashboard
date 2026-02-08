@@ -21,7 +21,7 @@ export default function SignUpPage() {
   return (
     <section className="grid">
       <article className="card auth-card">
-        <SignUp path="/sign-up" routing="path" signInUrl="/sign-in" forceRedirectUrl="/properties" />
+        <SignUp path="/sign-up" routing="path" signInUrl="/sign-in" forceRedirectUrl="/hotels" />
       </article>
     </section>
   );

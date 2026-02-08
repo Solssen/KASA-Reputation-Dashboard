@@ -1,6 +1,6 @@
 # Reputation Dashboard
 
-Production-ready Next.js dashboard for monitoring property reputation across major channels.
+Production-ready Next.js dashboard for monitoring hotel reputation across major channels.
 
 Supported channels:
 - Google Maps
@@ -12,7 +12,7 @@ Supported channels:
 ## Overview
 
 This app lets you:
-- Import properties from CSV/XLSX.
+- Import hotels from CSV/XLSX.
 - Resolve listing URLs per platform.
 - Scrape review data in background jobs.
 - Compute normalized and weighted scores (0-10).
@@ -34,15 +34,15 @@ This app lets you:
 ## Key Features
 
 ### `/import`
-- Upload CSV/XLSX property lists.
+- Upload CSV/XLSX hotel lists.
 - Case-insensitive header mapping: `name`, `city`, optional `state`, `website`.
 - Handles messy XLSX with header row not at first line.
-- Upserts properties using normalized `(name, city)`.
+- Upserts hotels using normalized `(name, city)`.
 
-### `/properties`
-- Master operations table for all properties.
+### `/hotels`
+- Master operations table for all hotels.
 - Per-platform score shown in normalized 0-10 basis.
-- Weighted property score (0-10).
+- Weighted hotel score (0-10).
 - Status and health badges (`LIVE`, `STALE`, `LOCKED`, `DISREGARDED`, etc.).
 - Bulk actions:
   - Resolve selected/all
@@ -59,7 +59,7 @@ This app lets you:
 - Sorting options:
   - Name (alphabetical)
   - City (alphabetical)
-  - Property weighted score
+  - Hotel weighted score
   - Booking / TripAdvisor / Expedia / Google / Airbnb score
 
 ### `/history`
@@ -81,13 +81,13 @@ This app lets you:
 
 ### `/groups`
 - Create named groups.
-- Assign properties to groups.
+- Assign hotels to groups.
 - Group weighted score calculation.
 - Group visibility is scoped to account owner.
 
 ### `/time-machine`
 - Date-range score analysis based on stored review rows.
-- Filter by property or group and platform.
+- Filter by hotel or group and platform.
 
 ### `/themes`
 - Queue AI theme summary jobs.
@@ -107,7 +107,7 @@ This app lets you:
 - `normalized010 = (avgRatingRaw / ratingScale) * 10`
 - clamped to `[0, 10]`
 
-### Property weighted score
+### Hotel weighted score
 - For each platform, use latest preferred snapshot:
   - `VERIFIED_FROM_REVIEWS` first
   - fallback `PROVISIONAL_SEARCH`
@@ -116,9 +116,9 @@ This app lets you:
   - `sum(platformScore010 * platformReviewCount) / sum(platformReviewCount)`
 
 ### Group weighted score
-- Weight each property by its total review count used in property weighting.
+- Weight each hotel by its total review count used in hotel weighting.
 - Formula:
-  - `sum(propertyScore010 * propertyTotalReviewCount) / sum(propertyTotalReviewCount)`
+  - `sum(hotelScore010 * hotelTotalReviewCount) / sum(hotelTotalReviewCount)`
 
 ## Scraping Architecture
 
@@ -261,9 +261,9 @@ npm run worker
 
 ## Data Model Highlights
 
-- `Hotel` (internal model name) stores canonical property identity and metadata.
+- `Hotel` stores canonical hotel identity and metadata.
 - `Group` includes `ownerUserId` for multi-user scoping.
-- `GroupHotel` maps properties to groups.
+- `GroupHotel` maps hotels to groups.
 - `Listing` tracks per-platform URL, status, lock state, and errors.
 - `ListingCandidate` stores resolution candidates + evidence.
 - `Review` stores scraped review rows with dedupe key.
@@ -274,10 +274,10 @@ npm run worker
 
 ## User Workflow
 
-1. Import properties in `/import`.
-2. Resolve listings in `/properties` (single or bulk).
+1. Import hotels in `/import`.
+2. Resolve listings in `/hotels` (single or bulk).
 3. Scrape reviews per listing.
-4. Review coverage and statuses in `/properties`.
+4. Review coverage and statuses in `/hotels`.
 5. Use `/human-review` for lock/disregard decisions.
 6. Build groups in `/groups`.
 7. Explore trends in `/history` and `/time-machine`.
@@ -329,18 +329,19 @@ npx playwright install chromium
 4. `npm test`
 5. `npm run test:e2e`
 6. `GET /api/health` returns 200 or 503 with service details
-7. Verify `/properties`:
+7. Verify `/hotels`:
    - platform scores shown as `/10`
    - weighted score visible
    - badges and job logs working
    - sorting and export working
-8. Verify `/history` graphs for at least one property
+8. Verify `/history` graphs for at least one hotel
 
 ## Screenshot Guide
 
 For demos/case-study submission, capture:
 - `/import` successful import summary
-- `/properties` with platform scores + weighted score + job logs
-- `/history` six charts for one selected property
-- `/groups` with grouped properties and group score
+- `/hotels` with platform scores + weighted score + job logs
+- `/history` six charts for one selected hotel
+- `/groups` with grouped hotels and group score
 - `/themes` cached summary result
+

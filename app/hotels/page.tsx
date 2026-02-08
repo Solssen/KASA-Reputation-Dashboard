@@ -29,7 +29,7 @@ type HotelsSearchParams = {
 const SORT_OPTIONS: Array<{ value: HotelSortBy; label: string }> = [
   { value: "name", label: "Name (Alphabetical)" },
   { value: "city", label: "City (Alphabetical)" },
-  { value: "hotel_score", label: "Property Score (Weighted)" },
+  { value: "hotel_score", label: "Hotel Score (Weighted)" },
   { value: "booking", label: "Booking" },
   { value: "tripadvisor", label: "TripAdvisor" },
   { value: "expedia", label: "Expedia" },
@@ -333,8 +333,8 @@ export default async function HotelsPage({
     <section className="grid">
       <AutoRefreshWhenJobsRunning enabled={hasInFlightJobs} />
       <article className="card">
-        <h1>Properties</h1>
-        <p className="small">Imported properties: {hotels.length}</p>
+        <h1>Hotels</h1>
+        <p className="small">Imported hotels: {hotels.length}</p>
 
         <div className="inline" style={{ gap: "0.35rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
           <span className="badge">waiting: {queueCounts.waiting ?? 0}</span>
@@ -375,7 +375,7 @@ export default async function HotelsPage({
                 <th>Select</th>
                 <th>Name</th>
                 <th>City</th>
-                <th>Property Score (0-10, Weighted)</th>
+                <th>Hotel Score (0-10, Weighted)</th>
                 {PLATFORMS.map((platform) => (
                   <th key={platform}>{platformLabel(platform)}</th>
                 ))}

@@ -207,14 +207,14 @@ export default async function HistoryPage({
     <section className="grid">
       <article className="card">
         <h1>History</h1>
-        <p className="small">View resolved score trends over time by property and channel.</p>
+        <p className="small">View resolved score trends over time by hotel and channel.</p>
 
         {hotels.length === 0 ? (
-          <p className="small">No properties found. Import properties first.</p>
+          <p className="small">No hotels found. Import hotels first.</p>
         ) : (
           <form method="GET" className="inline" style={{ gap: "0.5rem", flexWrap: "wrap", alignItems: "flex-end" }}>
             <div style={{ minWidth: "320px" }}>
-              <label className="small">Property</label>
+              <label className="small">Hotel</label>
               <select name="hotelId" defaultValue={selectedHotelId}>
                 {hotels.map((hotel) => (
                   <option key={hotel.id} value={hotel.id}>

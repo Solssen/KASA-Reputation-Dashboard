@@ -47,7 +47,7 @@ export default function LockListingForm({ listingId, initialUrl }: { listingId: 
 
   async function disregard() {
     const confirmed = window.confirm(
-      "Disregard this listing? It will be marked as ignored and shown as a red X on the properties table.",
+      "Disregard this listing? It will be marked as ignored and shown as a red X on the hotels table.",
     );
     if (!confirmed) {
       return;

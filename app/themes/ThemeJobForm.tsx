@@ -26,7 +26,7 @@ export default function ThemeJobForm(props: Props) {
 
   async function submit() {
     if (!hotelId && !groupId) {
-      alert("Select a property or group.");
+      alert("Select a hotel or group.");
       return;
     }
 
@@ -62,9 +62,9 @@ export default function ThemeJobForm(props: Props) {
   return (
     <div className="grid grid-2">
       <div>
-        <label className="small">Property (optional)</label>
+        <label className="small">Hotel (optional)</label>
         <select value={hotelId} onChange={(event) => setHotelId(event.target.value)}>
-          <option value="">All properties</option>
+          <option value="">All hotels</option>
           {props.hotels.map((hotel) => (
             <option key={hotel.id} value={hotel.id}>
               {hotel.name} ({hotel.city})
