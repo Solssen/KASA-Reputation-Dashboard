@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Platform {
+  GOOGLE_MAPS
+  BOOKING
+  TRIPADVISOR
+  EXPEDIA
+  AIRBNB
+}
+
+enum ListingStatus {
+  PENDING_RESOLVE
+  RESOLVED
+  NEEDS_HUMAN_REVIEW
+  LOCKED
+  SCRAPE_FAILED
+  ACTIVE
+}
+
+enum SnapshotSource {
+  PROVISIONAL_SEARCH
+  VERIFIED_FROM_REVIEWS
+}
+
+model Hotel {
+  id             String   @id @default(cuid())
+  name           String
+  city           String
+  state          String?
+  website        String?
+  nameNormalized String
+  cityNormalized String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  listings       Listing[]
+  groupLinks     GroupHotel[]
+  themeSummaries ThemeSummary[]
+
+  @@unique([nameNormalized, cityNormalized])
+  @@index([cityNormalized])
+}
+
+model Group {
+  id             String         @id @default(cuid())
+  ownerUserId    String
+  name           String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  hotels         GroupHotel[]
+  themeSummaries ThemeSummary[]
+
+  @@unique([ownerUserId, name])
+  @@index([ownerUserId])
+}
+
+model GroupHotel {
+  id      String @id @default(cuid())
+  groupId String
+  hotelId String
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, hotelId])
+  @@index([hotelId])
+}
+
+model Listing {
+  id                String        @id @default(cuid())
+  hotelId           String
+  platform          Platform
+  listingUrl        String?
+  confidence        Float?
+  status            ListingStatus @default(PENDING_RESOLVE)
+  locked            Boolean       @default(false)
+  platformListingId String?
+  lastResolvedAt    DateTime?
+  lastScrapedAt     DateTime?
+  resolveErrorCode  String?
+  resolveErrorText  String?
+  scrapeErrorCode   String?
+  scrapeErrorText   String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  hotel      Hotel              @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  candidates ListingCandidate[]
+  reviews    Review[]
+  snapshots  ListingSnapshot[]
+  scrapeRuns ScrapeRun[]
+
+  @@unique([hotelId, platform])
+  @@index([status])
+  @@index([locked])
+  @@index([lastResolvedAt])
+  @@index([lastScrapedAt])
+}
+
+model ListingCandidate {
+  id           String   @id @default(cuid())
+  listingId    String
+  candidateUrl String
+  rank         Int
+  score        Float?
+  evidenceUrl  String?
+  evidenceText String?
+  createdAt    DateTime @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, rank])
+}
+
+model Review {
+  id               String    @id @default(cuid())
+  listingId        String
+  platformReviewId String?
+  dedupeKey        String
+  reviewDate       DateTime?
+  ratingRaw        Float?
+  ratingScale      Int?
+  text             String?
+  language         String?
+  rawJson          Json?
+  createdAt        DateTime  @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([listingId, dedupeKey])
+  @@index([listingId, reviewDate])
+}
+
+model ListingSnapshot {
+  id              String         @id @default(cuid())
+  listingId       String
+  capturedAt      DateTime       @default(now())
+  avgRatingRaw    Float?
+  ratingScale     Int?
+  avgRating010    Float?
+  reviewCount     Int?
+  source          SnapshotSource
+  evidenceUrl     String?
+  evidenceSnippet String?
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, capturedAt])
+  @@index([source])
+}
+
+model ThemeSummary {
+  id          String    @id @default(cuid())
+  cacheKey    String    @unique
+  hotelId     String?
+  groupId     String?
+  platform    Platform?
+  rangeStart  DateTime
+  rangeEnd    DateTime
+  summaryText String
+  reviewCount Int
+  sampleSize  Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  hotel Hotel? @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  group Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+  @@index([groupId])
+  @@index([createdAt])
+}
+
+model QueueJob {
+  id        String   @id @default(cuid())
+  jobId     String   @unique
+  type      String
+  status    String
+  errorCode String?
+  payload   Json?
+  result    Json?
+  error     String?
+  attempts  Int      @default(0)
+  maxAttempts Int    @default(1)
+  startedAt DateTime?
+  completedAt DateTime?
+  nextRetryAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model ScrapeRun {
+  id          String   @id @default(cuid())
+  listingId   String
+  actorId     String
+  runId       String?
+  datasetId   String?
+  actorBuildId String?
+  status      String
+  errorCode   String?
+  errorText   String?
+  input       Json?
+  outputCount Int?
+  rawRun      Json?
+  startedAt   DateTime @default(now())
+  finishedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([listingId, startedAt])
+  @@index([status, startedAt])
+}
