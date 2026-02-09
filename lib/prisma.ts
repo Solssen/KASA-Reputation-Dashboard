@@ -10,25 +10,19 @@ const globalForPrisma = globalThis as unknown as {
 
 const env = getEnv();
 
-const pool =
-  globalForPrisma.pool ??
-  new Pool({
+if (!globalForPrisma.pool) {
+  globalForPrisma.pool = new Pool({
     connectionString: env.DATABASE_URL,
   });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.pool = pool;
 }
 
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaPg(globalForPrisma.pool);
 
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
+if (!globalForPrisma.prisma) {
+  globalForPrisma.prisma = new PrismaClient({
     adapter,
     log: ["warn", "error"],
   });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
 }
+
+export const prisma = globalForPrisma.prisma;

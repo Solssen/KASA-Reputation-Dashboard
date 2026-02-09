@@ -11,6 +11,11 @@ import { generateThemeSummary } from "../lib/themes";
 import { writeWorkerHeartbeat } from "../lib/worker-heartbeat";
 
 type JobName = keyof ReputationJobPayloadMap;
+const HEARTBEAT_INTERVAL_MS = (() => {
+  const raw = process.env.WORKER_HEARTBEAT_INTERVAL_MS;
+  const parsed = raw ? Number.parseInt(raw, 10) : 60_000;
+  return Number.isFinite(parsed) && parsed >= 15_000 ? parsed : 60_000;
+})();
 
 function ensureJobId(jobId: string | undefined, fallback: string) {
   return jobId ?? fallback;
@@ -241,7 +246,7 @@ const heartbeatTimer = setInterval(() => {
     version: process.env.npm_package_version ?? "dev",
     status: "running",
   });
-}, 15_000);
+}, HEARTBEAT_INTERVAL_MS);
 
 void writeWorkerHeartbeat(redis, {
   pid: process.pid,
@@ -257,4 +262,3 @@ logInfo({
   queue: QUEUE_NAME,
   pid: process.pid,
 });
-

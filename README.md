@@ -176,6 +176,8 @@ Optional:
 - `OPENAI_MODEL_RESOLVE`
 - `OPENAI_MODEL_THEME`
 - `OPENAI_MODEL_REVIEW_CLASSIFIER`
+- `WORKER_HEARTBEAT_INTERVAL_MS` (default `60000`)
+- `WORKER_HEARTBEAT_TTL_SECONDS` (default `180`)
 - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
 - `CLERK_SECRET_KEY`
 
@@ -258,6 +260,8 @@ npm run worker
 
 ### Health
 - `GET /api/health`
+  - Default: lightweight DB check (Redis/worker/queue skipped)
+  - Deep check: `GET /api/health?deep=1` (includes Redis, worker heartbeat, queue counts)
 
 ## Data Model Highlights
 

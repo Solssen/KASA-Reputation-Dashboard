@@ -57,24 +57,18 @@ const globalForQueue = globalThis as unknown as {
 };
 
 export function getReputationQueue() {
-  if (globalForQueue.reputationQueue) {
-    return globalForQueue.reputationQueue;
+  if (!globalForQueue.reputationQueue) {
+    globalForQueue.reputationQueue = new Queue(QUEUE_NAME, {
+      connection: getRedis(),
+      defaultJobOptions: {
+        attempts: 1,
+        removeOnComplete: 200,
+        removeOnFail: 400,
+      },
+    });
   }
 
-  const queue = new Queue(QUEUE_NAME, {
-    connection: getRedis(),
-    defaultJobOptions: {
-      attempts: 1,
-      removeOnComplete: 200,
-      removeOnFail: 400,
-    },
-  });
-
-  if (process.env.NODE_ENV !== "production") {
-    globalForQueue.reputationQueue = queue;
-  }
-
-  return queue;
+  return globalForQueue.reputationQueue;
 }
 
 export async function enqueueReputationJob<T extends JobType>(params: {
